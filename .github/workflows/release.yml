@@ -7,6 +7,9 @@ on:
 
 permissions: {}
 
+# Release paths never touch the Actions cache; enforced regardless of per-step settings.
+cache-mode: none
+
 jobs:
   test:
     permissions:
@@ -26,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: '.nvmrc'
           cache: 'yarn'
@@ -34,8 +37,8 @@ jobs:
         run: yarn install --immutable
       - name: Get GitHub App Token
         id: secret-service
-        uses: electron/secret-service-action@3476425e8b30555aac15b1b7096938e254b0e155 # v1.0.0
+        uses: electron/secret-service-action@23b9042f797e34674f0fe2c91608f57f9661ccf2 # v1.1.0
       - name: Run Semantic Release
-        uses: electron/semantic-trusted-release@03517840010ba30fe5264f4875f4cff066b658d1 # v1.1.0
+        uses: electron/semantic-trusted-release@672a62fe17fce21a0d10de5a6825ee54817af317 # v1.1.2
         with:
           github-token: ${{ fromJSON(steps.secret-service.outputs.secrets).GITHUB_TOKEN }}
