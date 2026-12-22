@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { createPackageWithOptions, getRawHeader } from '@electron/asar';
 import { downloadArtifact } from '@electron/get';
 import * as zip from 'cross-zip';
-import plist from 'plist';
+import { parse } from 'plist';
 import type { ExpectStatic } from 'vitest';
 
 const execFile = promisify(execFileCb);
@@ -104,7 +104,7 @@ export const verifyApp = async (
 };
 
 const extractAsarIntegrity = async (infoPlist: string) => {
-  const { ElectronAsarIntegrity: integrity, ...otherData } = plist.parse(
+  const { ElectronAsarIntegrity: integrity, ...otherData } = parse(
     await fs.promises.readFile(infoPlist, 'utf-8'),
   ) as any;
   return integrity;

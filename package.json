@@ -45,7 +45,6 @@
     "@types/cross-zip": "^4.0.1",
     "@types/debug": "^4.1.10",
     "@types/node": "~22.10.7",
-    "@types/plist": "^3.0.4",
     "cross-zip": "^4.0.0",
     "electron43": "npm:electron@^43.0.0",
     "husky": "^9.1.7",
@@ -61,7 +60,7 @@
   "dependencies": {
     "@electron/asar": "^4.0.0",
     "debug": "^4.3.1",
-    "plist": "^3.1.0"
+    "plist": "^5.2.2"
   },
   "lint-staged": {
     "*.{js,ts,mjs,mts}": [

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 import * as asar from '@electron/asar';
-import plist from 'plist';
+import { build, parse } from 'plist';
 
 import {
   AsarMode,
@@ -435,10 +435,10 @@ export const makeUniversalApp = async (opts: MakeUniversalOpts): Promise<void> =
       const x64PlistPath = path.resolve(opts.x64AppPath, plistFile.relativePath);
       const arm64PlistPath = path.resolve(opts.arm64AppPath, plistFile.relativePath);
 
-      const { ElectronAsarIntegrity: x64Integrity, ...x64Plist } = plist.parse(
+      const { ElectronAsarIntegrity: x64Integrity, ...x64Plist } = parse(
         await fs.promises.readFile(x64PlistPath, 'utf8'),
       ) as any;
-      const { ElectronAsarIntegrity: arm64Integrity, ...arm64Plist } = plist.parse(
+      const { ElectronAsarIntegrity: arm64Integrity, ...arm64Plist } = parse(
         await fs.promises.readFile(arm64PlistPath, 'utf8'),
       ) as any;
       if (JSON.stringify(x64Plist) !== JSON.stringify(arm64Plist)) {
@@ -453,10 +453,7 @@ export const makeUniversalApp = async (opts: MakeUniversalOpts): Promise<void> =
         ? { ...x64Plist, ElectronAsarIntegrity: generatedIntegrity }
         : { ...x64Plist };
 
-      await fs.promises.writeFile(
-        path.resolve(tmpApp, plistFile.relativePath),
-        plist.build(mergedPlist),
-      );
+      await fs.promises.writeFile(path.resolve(tmpApp, plistFile.relativePath), build(mergedPlist));
     }
 
     for (const snapshotsFile of arm64Files.filter((f) => f.type === AppFileType.SNAPSHOT)) {
