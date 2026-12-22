@@ -5,7 +5,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 
 import * as asar from '@electron/asar';
-import plist from 'plist';
+import * as plist from 'plist';
 
 import {
   AsarMode,

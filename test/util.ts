@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { createPackageWithOptions, getRawHeader } from '@electron/asar';
 import { downloadArtifact } from '@electron/get';
 import * as zip from 'cross-zip';
-import plist from 'plist';
+import * as plist from 'plist';
 import type { ExpectStatic } from 'vitest';
 
 const execFile = promisify(execFileCb);
